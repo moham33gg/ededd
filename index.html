@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IMPACT Conference | Innovation of Medicine, Pharmacy, & Clinical Therapeutics</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Outfit:wght@400;500;700;900&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+    <div id="preloader" class="preloader">
+        <div class="preloader-content">
+            <img src="assets/logo.png" alt="IMPACT Logo" class="preloader-logo">
+            <div class="preloader-spinner"></div>
+            <div class="preloader-text">
+                <span class="dev-by-text">Developed by</span>
+                <span class="dev-name">Ismael Farag</span>
+            </div>
+        </div>
+    </div>
+
+    <nav id="navbar" class="navbar">
+        <div class="container nav-container">
+            <a href="#" class="logo">
+                <img src="assets/logo.png" alt="IMPACT Logo">
+            </a>
+            <div class="nav-links">
+                <a href="#home" class="active">الرئيسية</a>
+                <a href="#attendees">الحضور</a>
+                <a href="#speakers">المتحدثون</a>
+                <a href="#about">عن المؤتمر</a>
+                <a href="#topics">المحاور</a>
+                <a href="#schedule">الجدول الزمني</a>
+                <a href="#sponsors">الرعاة</a>
+                <div class="theme-toggle-switch" title="تبديل المظهر">
+                    <span class="switch-text on-text">ON</span>
+                    <span class="switch-text off-text">OFF</span>
+                    <div class="switch-ball"></div>
+                </div>
+            </div>
+            <div class="mobile-actions">
+                <div class="theme-toggle-switch mobile-theme-btn" title="تبديل المظهر">
+                    <span class="switch-text on-text">ON</span>
+                    <span class="switch-text off-text">OFF</span>
+                    <div class="switch-ball"></div>
+                </div>
+                <button class="mobile-toggle">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div id="particles-js" class="particles"></div>
+        <div class="container hero-content">
+            <div class="hero-text" data-animation="fade-up">
+                <div class="subtitle">Tech & IT Solutions تقدم</div>
+                <h1 class="main-title">
+                    <span class="gradient-text impact-text">IMPACT</span>
+                    <br>مؤتمر الطب والصيدلة
+                </h1>
+                <p class="description">
+                    Innovation of Medicine, Pharmacy, & Clinical Therapeutics
+                    <br>الحدث العلمي الرائد الذي يجمع بين أحدث التقنيات والابتكارات في مجالات الطب، الصيدلة، والعلاجات
+                    السريرية.
+                </p>
+
+                <div class="event-details">
+                    <div class="detail-item">
+                        <i class="far fa-calendar-alt"></i>
+                        <span>29-03 مارس 2026</span>
+                    </div>
+                    <div class="detail-item">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <span>بني سويف, مصر</span>
+                    </div>
+                </div>
+
+                <div class="hero-actions">
+                    <a href="#about" class="btn btn-primary btn-large">
+                        اكتشف المزيد
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div class="scroll-indicator">
+            <a href="#about">
+                <div class="mouse">
+                    <div class="wheel"></div>
+                </div>
+            </a>
+        </div>
+    </section>
+
+    <!-- Leadership/Patrons Section -->
+    <section class="patrons-section">
+        <div class="patrons-bg-decor"></div>
+        <div class="container">
+            <div class="section-header text-center" data-animation="fade-up">
+                <h2 class="section-title">رعاية <span class="gradient-text">المؤتمر</span></h2>
+                <div class="section-line mx-auto"></div>
+            </div>
+            <div class="patrons-grid" id="leadershipContainer">
+                <style>
+                    .loading-spinner {
+                        text-align: center;
+                        padding: 3rem;
+                        color: var(--clr-primary);
+                        font-family: var(--font-body);
+                        grid-column: 1 / -1;
+                    }
+                </style>
+                <div class="loading-spinner">
+                    <i class="fas fa-spinner fa-spin fa-2x"></i>
+                    <p style="margin-top: 1rem">جاري تحميل رعاة المؤتمر...</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- Speakers Section -->
+    <section id="speakers" class="section speakers bg-darker">
+        <div class="container">
+            <div class="section-header text-center" data-animation="fade-up">
+                <h2 class="section-title">نخبة من <span class="gradient-text">المتحدثين</span></h2>
+                <div class="section-line mx-auto"></div>
+                <p class="section-subtitle">تعرف على الخبراء والقادة المشاركين في المؤتمر</p>
+            </div>
+
+            <div class="speakers-grid" id="speakersContainer">
+                <div class="loading-spinner">
+                    <i class="fas fa-spinner fa-spin fa-2x"></i>
+                    <p style="margin-top: 1rem">جاري تحميل المتحدثين...</p>
+                </div>
+            </div>
+
+            <div class="text-center mt-5" data-animation="fade-up">
+                <a href="#" class="btn btn-outline">عرض جميع المتحدثين</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Attendees Section -->
+    <section id="attendees" class="section attendees">
+        <div class="container">
+            <div class="section-header text-center" data-animation="fade-up">
+                <h2 class="section-title">أبرز <span class="gradient-text">الحضور</span></h2>
+                <div class="section-line mx-auto"></div>
+                <p class="section-subtitle mx-auto">نخبة من كبار الأطباء والاستشاريين المشاركين في المؤتمر</p>
+            </div>
+        </div>
+
+        <div class="attendees-carousel">
+            <div class="carousel-track" id="attendeesTrack">
+                <div class="loading-spinner"
+                    style="width: 100vw; display: flex; justify-content: center; align-items: center; flex-direction: column;">
+                    <i class="fas fa-spinner fa-spin fa-2x"></i>
+                    <p style="margin-top: 1rem">جاري تحميل أبرز الحضور...</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- About Section -->
+    <section id="about" class="section about">
+        <div class="container">
+            <div class="section-header" data-animation="fade-up">
+                <h2 class="section-title">عن <span class="gradient-text">المؤتمر</span></h2>
+                <div class="section-line"></div>
+            </div>
+
+            <div class="about-grid">
+                <div class="about-content" data-animation="fade-left">
+                    <h3>رؤية مستقبلية للرعاية الصحية</h3>
+                    <p>يهدف مؤتمر IMPACT إلى إحداث ثورة في مجال الرعاية الصحية من خلال الجمع بين خبراء الطب والصيدلة
+                        والتكنولوجيا في منصة واحدة تفاعلية.</p>
+                    <p>نحن نؤمن بأن الابتكار التكنولوجي هو المفتاح لتحسين جودة الرعاية الصحية وتطوير العلاجات السريرية.
+                        يوفر المؤتمر فرصة فريدة للتواصل وتبادل المعرفة واكتشاف أحدث التقنيات.</p>
+
+                    <ul class="about-list">
+                        <li><i class="fas fa-check-circle text-accent"></i> مناقشة أحدث التطورات في الذكاء الاصطناعي
+                            الطبي.</li>
+                        <li><i class="fas fa-check-circle text-accent"></i> استكشاف دور التكنولوجيا في الصيدلة السريرية.
+                        </li>
+                        <li><i class="fas fa-check-circle text-accent"></i> بناء شبكات تواصل مع قادة الصناعة.</li>
+                    </ul>
+                </div>
+
+                <div class="about-image-wrapper" data-animation="fade-right">
+                    <div class="glass-card about-glass">
+                        <img src="assets/logo.png" alt="IMPACT Logo Full" class="about-logo">
+                        <div class="glass-overlay">
+                            <h4>Tech & IT Solutions</h4>
+                            <p>رواد الحلول التقنية الطبية</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Topics Section -->
+    <section id="topics" class="section topics bg-darker">
+        <div class="container">
+            <div class="section-header text-center" data-animation="fade-up">
+                <h2 class="section-title">محاور <span class="gradient-text">المؤتمر</span></h2>
+                <div class="section-line mx-auto"></div>
+                <p class="section-subtitle">أبرز المواضيع العلمية والتقنية التي سيتم مناقشتها</p>
+            </div>
+
+            <div class="topics-grid">
+                <!-- Topic 1 -->
+                <div class="topic-card glass-card" data-animation="fade-up" data-delay="100">
+                    <div class="topic-icon">
+                        <i class="fas fa-laptop-medical"></i>
+                    </div>
+                    <h3>التكنولوجيا في الطب</h3>
+                    <p>أحدث التطبيقات التكنولوجية في التشخيص والعلاج والعمليات الجراحية.</p>
+                </div>
+
+                <!-- Topic 2 -->
+                <div class="topic-card glass-card" data-animation="fade-up" data-delay="200">
+                    <div class="topic-icon">
+                        <i class="fas fa-pills"></i>
+                    </div>
+                    <h3>الابتكار الصيدلاني</h3>
+                    <p>تطوير الأدوية وتكنولوجيا التصنيع الصيدلاني باستخدام النمذجة الحاسوبية.</p>
+                </div>
+
+                <!-- Topic 3 -->
+                <div class="topic-card glass-card" data-animation="fade-up" data-delay="300">
+                    <div class="topic-icon">
+                        <i class="fas fa-heartbeat"></i>
+                    </div>
+                    <h3>العلاجات السريرية</h3>
+                    <p>الطب الشخصي وأحدث البروتوكولات العلاجية المبنية على الأدلة.</p>
+                </div>
+
+                <!-- Topic 4 -->
+                <div class="topic-card glass-card" data-animation="fade-up" data-delay="400">
+                    <div class="topic-icon">
+                        <i class="fas fa-brain"></i>
+                    </div>
+                    <h3>الذكاء الاصطناعي</h3>
+                    <p>تطبيقات الذكاء الاصطناعي في تحليل البيانات الطبية والتنبؤ بالأمراض.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- Schedule Section (New) -->
+    <section id="schedule" class="section schedule">
+        <canvas id="scheduleCanvas"
+            style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: -2; pointer-events: none; opacity: 0.6;"></canvas>
+        <div class="container" style="position: relative; z-index: 2;">
+            <div class="section-header text-center" data-animation="fade-up">
+                <h2 class="section-title">الجدول <span class="gradient-text">الزمني</span></h2>
+                <div class="section-line mx-auto"></div>
+                <p class="section-subtitle">تعرف على فعاليات المؤتمر وأوقات الجلسات</p>
+            </div>
+
+            <!-- Timeline Container -->
+            <div class="schedule-timeline">
+
+                <!-- Day 1 -->
+                <div class="timeline-day" data-animation="fade-up">
+                    <div class="day-header glass-card">
+                        <h3>اليوم الأول (الافتتاح)</h3>
+                        <p class="date"><i class="far fa-calendar-alt"></i> 15 مايو 2026</p>
+                    </div>
+                </div>
+
+                <div class="timeline-container">
+                    <div class="timeline-item" data-animation="fade-right">
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-content glass-card">
+                            <span class="time"><i class="far fa-clock"></i> 09:00 ص - 10:00 ص</span>
+                            <h4>حفل الافتتاح والترحيب</h4>
+                            <p>كلمة افتتاحية من رعاة المؤتمر ورئيس اللجنة المنظمة.</p>
+                        </div>
+                    </div>
+
+                    <div class="timeline-item" data-animation="fade-left">
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-content glass-card">
+                            <span class="time"><i class="far fa-clock"></i> 10:30 ص - 12:00 م</span>
+                            <h4>الجلسة الأولى: مستقبل التكنولوجيا الطبية</h4>
+                            <p>مناقشة حول التقنيات الناشئة وكيف تُغيّر شكل الرعاية الصحية.</p>
+                        </div>
+                    </div>
+
+                    <div class="timeline-item" data-animation="fade-right">
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-content glass-card">
+                            <span class="time"><i class="far fa-clock"></i> 12:30 م - 02:00 م</span>
+                            <h4>ورشة عمل: الذكاء الاصطناعي في الطب</h4>
+                            <p>تطبيقات عملية ونماذج حية بإشراف خبراء متخصصين.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Day 2 -->
+                <div class="timeline-day" data-animation="fade-up" style="margin-top: 4rem;">
+                    <div class="day-header glass-card" style="border-color: var(--clr-primary);">
+                        <h3>اليوم الثاني</h3>
+                        <p class="date"><i class="far fa-calendar-alt"></i> 16 مايو 2026</p>
+                    </div>
+                </div>
+
+                <div class="timeline-container">
+                    <div class="timeline-item" data-animation="fade-right">
+                        <div class="timeline-dot"
+                            style="background: var(--clr-primary); box-shadow: 0 0 15px var(--clr-primary);"></div>
+                        <div class="timeline-content glass-card">
+                            <span class="time" style="color: var(--clr-primary);"><i class="far fa-clock"></i> 09:30 ص -
+                                11:30 ص</span>
+                            <h4>الابتكار في الصيدلة</h4>
+                            <p>ندوة متخصصة عن أحدث الأدوية والعلاجات المبتكرة وتحديات التصنيع.</p>
+                        </div>
+                    </div>
+
+                    <div class="timeline-item" data-animation="fade-left">
+                        <div class="timeline-dot"
+                            style="background: var(--clr-primary); box-shadow: 0 0 15px var(--clr-primary);"></div>
+                        <div class="timeline-content glass-card">
+                            <span class="time" style="color: var(--clr-primary);"><i class="far fa-clock"></i> 01:00 م -
+                                03:00 م</span>
+                            <h4>الحفل الختامي وتوزيع الجوائز</h4>
+                            <p>تكريم المشاركين وأبرز الأبحاث المقدمة خلال أيام المؤتمر.</p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-top">
+                <div class="footer-col brand-col">
+                    <img src="assets/logo.png" alt="IMPACT Logo" class="footer-logo">
+                    <p>مؤتمر IMPACT هو الحدث الرائد الذي يجمع بين التكنولوجيا والطب والصيدلة لخلق مستقبل أفضل للرعاية
+                        الصحية.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+
+                <div class="footer-col links-col">
+                    <h4>روابط سريعة</h4>
+                    <ul>
+                        <li><a href="#home">الرئيسية</a></li>
+                        <li><a href="#about">عن المؤتمر</a></li>
+                        <li><a href="#speakers">المتحدثون</a></li>
+                        <li><a href="#schedule">الجدول الزمني</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col links-col">
+                    <h4>معلومات</h4>
+                    <ul>
+                        <li><a href="#">الشروط والأحكام</a></li>
+                        <li><a href="#">سياسة الخصوصية</a></li>
+                        <li><a href="#">تواصل معنا</a></li>
+                        <li><a href="#">الأسئلة الشائعة</a></li>
+                    </ul>
+                </div>
+
+
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2026 IMPACT Conference. جميع الحقوق محفوظة لـ Tech & IT Solutions.</p>
+                <div class="developer-credit-wrapper">
+                    <div class="developer-social-links">
+                        <a href="https://wa.me/201060911093" target="_blank" class="dev-wa" title="WhatsApp"><i
+                                class="fab fa-whatsapp"></i></a>
+                        <!-- Add other links if desired, e.g. <a href="#" target="_blank" class="dev-in" title="LinkedIn"><i class="fab fa-linkedin"></i></a> -->
+                    </div>
+                    <span>
+                        Developed with <i class="fas fa-heart text-accent" style="margin: 0 3px;"></i> by
+                        <a href="https://wa.me/201060911093" target="_blank">Ismael Farag</a>
+                        <span class="company-name">| isKOos mini company
+                            for web developing </span>
+                    </span>
+                    <div class="live-point-indicator">
+                        <div class="pulse-ring"></div>
+                        <div class="pulse-core"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scroll to Top Button -->
+    <a href="#" class="scroll-top-btn" aria-label="الصعود للأعلى">
+        <i class="fas fa-chevron-up"></i>
+    </a>
+
+    <!-- Particles JS -->
+    <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
+    <!-- Custom JS -->
+    <script type="module" src="js/app.js"></script>
+</body>
+
+</html>

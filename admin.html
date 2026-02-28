@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لوحة التحكم | مؤتمر IMPACT</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        :root {
+            --sidebar-width: 260px;
+        }
+
+        body {
+            background: var(--clr-bg-darker);
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* Sidebar */
+        .admin-sidebar {
+            width: var(--sidebar-width);
+            background: var(--clr-bg-card);
+            border-left: 1px solid var(--clr-stroke);
+            padding: 2rem 1rem;
+            display: flex;
+            flex-direction: column;
+            position: fixed;
+            height: 100vh;
+            right: 0;
+            top: 0;
+            z-index: 100;
+        }
+
+        .admin-logo {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .admin-logo img {
+            height: 50px;
+        }
+
+        .admin-nav {
+            flex: 1;
+        }
+
+        .admin-nav-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 0.85rem 1.25rem;
+            border-radius: 12px;
+            color: var(--clr-text-muted);
+            transition: var(--transition);
+            margin-bottom: 0.5rem;
+            cursor: pointer;
+        }
+
+        .admin-nav-item i {
+            width: 24px;
+            font-size: 1.2rem;
+        }
+
+        .admin-nav-item:hover,
+        .admin-nav-item.active {
+            background: rgba(43, 48, 139, 0.1);
+            color: var(--clr-primary);
+        }
+
+        /* Main Content */
+        .admin-main {
+            margin-right: var(--sidebar-width);
+            flex: 1;
+            padding: 2rem 3rem;
+        }
+
+        .admin-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 3rem;
+        }
+
+        .admin-title h1 {
+            font-size: 1.75rem;
+            margin: 0;
+        }
+
+        /* Dashboard Cards */
+        .admin-content-section {
+            display: none;
+        }
+
+        .admin-content-section.active {
+            display: block;
+        }
+
+        .admin-card {
+            background: var(--clr-bg-card);
+            border: 1px solid var(--clr-stroke);
+            border-radius: 20px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        /* List Styling */
+        .item-row {
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+            padding: 1.5rem;
+            border-bottom: 1px solid var(--clr-stroke);
+            transition: var(--transition);
+        }
+
+        .item-row:last-child {
+            border-bottom: none;
+        }
+
+        .item-img {
+            width: 60px;
+            height: 60px;
+            border-radius: 12px;
+            object-fit: cover;
+            background: var(--clr-bg-darker);
+        }
+
+        .item-info {
+            flex: 1;
+        }
+
+        .item-info h4 {
+            margin: 0 0 0.25rem 0;
+        }
+
+        .item-info p {
+            color: var(--clr-text-muted);
+            font-size: 0.9rem;
+            margin: 0;
+        }
+
+        .item-actions {
+            display: flex;
+            gap: 1rem;
+        }
+
+        /* Forms */
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+        }
+
+        .form-control {
+            width: 100%;
+            background: rgba(0, 0, 0, 0.05);
+            border: 1px solid var(--clr-stroke);
+            color: var(--clr-text-main);
+            padding: 0.75rem 1rem;
+            border-radius: 10px;
+            font-family: var(--font-body);
+        }
+
+        [data-theme="dark"] .form-control {
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+        }
+
+        .modal-content {
+            background: var(--clr-bg-main);
+            width: 100%;
+            max-width: 600px;
+            border-radius: 20px;
+            padding: 2.5rem;
+            position: relative;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 1.5rem;
+            left: 1.5rem;
+            cursor: pointer;
+            font-size: 1.5rem;
+        }
+
+        /* Layout & Mobile Adjustments */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .sidebar-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 90;
+            backdrop-filter: blur(3px);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .sidebar-overlay.active {
+            display: block;
+            opacity: 1;
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--clr-text-main);
+            font-size: 1.5rem;
+            cursor: pointer;
+            padding: 0.5rem;
+            transition: var(--transition);
+        }
+
+        .mobile-menu-btn:hover {
+            color: var(--clr-primary);
+        }
+
+        /* Mobile Adjustments */
+        @media (max-width: 768px) {
+            .admin-sidebar {
+                transform: translateX(100%);
+                transition: transform 0.3s ease;
+                box-shadow: -5px 0 25px rgba(0, 0, 0, 0.1);
+            }
+
+            .admin-sidebar.open {
+                transform: translateX(0);
+            }
+
+            .admin-main {
+                margin-right: 0;
+                padding: 1.5rem 1rem;
+            }
+
+            .mobile-menu-btn {
+                display: block;
+            }
+
+            .item-row {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 1rem;
+            }
+
+            .item-actions {
+                width: 100%;
+                justify-content: flex-start;
+            }
+
+            .modal-content {
+                padding: 1.5rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Sidebar Overlay for Mobile -->
+    <div class="sidebar-overlay" id="sidebarOverlay" onclick="closeSidebar()"></div>
+
+    <aside class="admin-sidebar" id="adminSidebar">
+        <div class="admin-logo">
+            <img src="assets/logo.png" alt="IMPACT">
+        </div>
+        <nav class="admin-nav">
+            <div class="admin-nav-item active" onclick="switchSection('dashboard')">
+                <i class="fas fa-chart-line"></i>
+                <span>الإحصائيات العامة</span>
+            </div>
+            <div class="admin-nav-item" onclick="switchSection('speakers')">
+                <i class="fas fa-microphone"></i>
+                <span>المتحدثين</span>
+            </div>
+            <div class="admin-nav-item" onclick="switchSection('attendees')">
+                <i class="fas fa-users"></i>
+                <span>أبرز الحضور</span>
+            </div>
+            <div class="admin-nav-item" onclick="switchSection('leadership')">
+                <i class="fas fa-id-badge"></i>
+                <span>رعاية المؤتمر</span>
+            </div>
+            <div class="admin-nav-item" onclick="switchSection('schedule')">
+                <i class="far fa-calendar-alt"></i>
+                <span>الجدول الزمني</span>
+            </div>
+            <div class="admin-nav-item" onclick="switchSection('submissions')">
+                <i class="fas fa-envelope-open-text"></i>
+                <span>طلبات التسجيل</span>
+            </div>
+        </nav>
+        <div class="admin-nav-item" onclick="location.href='index.html'">
+            <i class="fas fa-external-link-alt"></i>
+            <span>عرض الموقع</span>
+        </div>
+    </aside>
+
+    <main class="admin-main">
+        <header class="admin-header"
+            style="display: flex; flex-direction: row; justify-content: space-between; align-items: center; width: 100%; border-bottom: 1px solid var(--clr-stroke); padding-bottom: 1rem;">
+            <div style="display: flex; align-items: center; gap: 1rem;">
+                <button class="mobile-menu-btn" onclick="toggleSidebar()">
+                    <i class="fas fa-bars"></i>
+                </button>
+                <div class="admin-title">
+                    <h1 id="currentSectionTitle" style="font-size: 1.5rem; margin: 0;">الإحصائيات العامة</h1>
+                </div>
+            </div>
+            <div class="admin-user-info">
+                <button class="btn btn-outline" id="theme-toggle" style="padding: 0.5rem 1rem;">
+                    <i class="fas fa-moon"></i>
+                </button>
+            </div>
+        </header>
+
+        <!-- Section: Dashboard -->
+        <section id="dashboard" class="admin-content-section active">
+            <div class="stats-grid">
+                <div class="admin-card">
+                    <h3>إجمالي المسجلين</h3>
+                    <p class="impact-text" id="totalRegistrations">0</p>
+                </div>
+                <!-- More metric cards... -->
+            </div>
+        </section>
+
+        <!-- Section: Speakers -->
+        <section id="speakers" class="admin-content-section">
+            <div class="admin-header">
+                <h2>إدارة المتحدثين</h2>
+                <button class="btn btn-primary" onclick="openItemModal('speaker')">
+                    <i class="fas fa-plus"></i> إضافة متحدث
+                </button>
+            </div>
+            <div class="admin-card" id="speakersList">
+                <!-- Speakers injected here -->
+            </div>
+        </section>
+
+        <!-- Section: Attendees -->
+        <section id="attendees" class="admin-content-section">
+            <div class="admin-header">
+                <h2>إدارة أبرز الحضور</h2>
+                <button class="btn btn-primary" onclick="openItemModal('attendee')">
+                    <i class="fas fa-plus"></i> إضافة حاضر
+                </button>
+            </div>
+            <div class="admin-card" id="attendeesList">
+                <!-- Attendees injected here -->
+            </div>
+        </section>
+
+        <!-- Section: Leadership -->
+        <section id="leadership" class="admin-content-section">
+            <div class="admin-header">
+                <h2>إدارة رعاية المؤتمر</h2>
+                <button class="btn btn-primary" onclick="openItemModal('leadership')">
+                    <i class="fas fa-plus"></i> إضافة راعي
+                </button>
+            </div>
+            <div class="admin-card" id="leadershipList">
+                <!-- Leadership injected here -->
+            </div>
+        </section>
+
+        <!-- Section: Schedule -->
+        <section id="schedule" class="admin-content-section">
+            <div class="admin-header">
+                <h2>إدارة الجدول الزمني</h2>
+                <div style="display: flex; gap: 1rem;">
+                    <button class="btn btn-outline" onclick="openDaysModal()">
+                        <i class="far fa-calendar-check"></i> إدارة أيام المؤتمر
+                    </button>
+                    <button class="btn btn-primary" onclick="openItemModal('schedule')">
+                        <i class="fas fa-plus"></i> إضافة جلسة
+                    </button>
+                </div>
+            </div>
+            <div class="admin-card" id="scheduleList">
+                <!-- Schedule items injected here -->
+            </div>
+        </section>
+
+        <!-- Section: Submissions -->
+        <section id="submissions" class="admin-content-section">
+            <div class="admin-header">
+                <h2>رسائل التسجيل والتواصل</h2>
+            </div>
+            <div class="admin-card" id="submissionsList">
+                <!-- Submissions injected here -->
+            </div>
+        </section>
+    </main>
+
+    <!-- Item Management Modal -->
+    <div class="modal" id="itemModal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeModal()"><i class="fas fa-times"></i></span>
+            <h2 id="modalTitle">إضافة عنصر جديد</h2>
+            <form id="itemForm">
+                <input type="hidden" id="itemId">
+                <input type="hidden" id="itemType">
+
+                <div id="regularFields">
+                    <div class="form-group">
+                        <label>الاسم</label>
+                        <input type="text" id="itemName" class="form-control" placeholder="مثال: أ.د. منصور حسن">
+                    </div>
+                    <div class="form-group">
+                        <label>اللقب أو المنصب</label>
+                        <input type="text" id="itemRole" class="form-control" placeholder="مثال: رئيس جامعة بني سويف">
+                    </div>
+                    <div class="form-group">
+                        <label>رابط الصورة</label>
+                        <input type="url" id="itemImageUrl" class="form-control"
+                            placeholder="https://example.com/image.jpg">
+                    </div>
+                </div>
+                <!-- Extra fields for Speakers -->
+                <div id="speakerExtraFields" style="display: none;">
+                    <div class="form-group">
+                        <label>المؤسسة/الجامعة</label>
+                        <input type="text" id="itemOrg" class="form-control" placeholder="مثال: كلية الطب">
+                    </div>
+                </div>
+
+                <!-- Extra fields for Schedule -->
+                <div id="scheduleExtraFields" style="display: none;">
+                    <div class="form-group">
+                        <label>اليوم</label>
+                        <select id="itemDay" class="form-control">
+                            <option value="1">اليوم الأول (15 مايو)</option>
+                            <option value="2">اليوم الثاني (16 مايو)</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>الوقت</label>
+                        <input type="text" id="itemTime" class="form-control" placeholder="مثال: 09:00 ص - 10:00 ص">
+                    </div>
+                    <div class="form-group">
+                        <label>الوصف</label>
+                        <textarea id="itemDesc" class="form-control" rows="3"
+                            placeholder="وصف الجلسة المختصر"></textarea>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn btn-primary btn-block">حفظ التغييرات</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Days Management Modal -->
+    <div class="modal" id="daysModal">
+        <div class="modal-content" style="max-width: 500px;">
+            <span class="close-modal" onclick="closeDaysModal()"><i class="fas fa-times"></i></span>
+            <h2>إدارة أيام المؤتمر</h2>
+            <div style="margin-bottom: 2rem; display: flex; gap: 1rem;">
+                <input type="text" id="newDayInput" class="form-control" placeholder="مثال: اليوم الأول (15 مايو)">
+                <button class="btn btn-primary" onclick="addConferenceDay()">إضافة</button>
+            </div>
+
+            <div id="daysList" style="display: flex; flex-direction: column; gap: 1rem;">
+                <!-- Days will be listed here -->
+                <div style="text-align: center; color: var(--clr-text-muted);">جاري التحميل...</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Sortable.js for Drag and Drop -->
+    <script src="https://cdn.jsdelivr.net/npm/sortablejs@latest/Sortable.min.js"></script>
+
+    <script src="js/app.js" type="module"></script>
+    <script src="js/admin.js" type="module"></script>
+    <script>
+        // Simple section switcher (UI only)
+        function switchSection(sectionId) {
+            document.querySelectorAll('.admin-content-section').forEach(s => s.classList.remove('active'));
+            document.querySelectorAll('.admin-nav-item').forEach(i => i.classList.remove('active'));
+
+            document.getElementById(sectionId).classList.add('active');
+            event.currentTarget.classList.add('active');
+
+            const titles = {
+                dashboard: 'الإحصائيات العامة',
+                speakers: 'إدارة المتحدثين',
+                attendees: 'إدارة أبرز الحضور',
+                leadership: 'إدارة رعاية المؤتمر',
+                schedule: 'إدارة الجدول الزمني',
+                submissions: 'الرسائل والطلبات'
+            };
+            document.getElementById('currentSectionTitle').innerText = titles[sectionId];
+        }
+
+        function openItemModal(type) {
+            document.getElementById('itemModal').style.display = 'flex';
+            document.getElementById('itemType').value = type;
+
+            let title = 'إضافة حاضر';
+            if (type === 'speaker') title = 'إضافة متحدث';
+            if (type === 'leadership') title = 'إضافة راعي';
+            if (type === 'schedule') title = 'إضافة جلسة';
+
+            document.getElementById('modalTitle').innerText = title;
+
+            // Toggle Extra/Regular Fields
+            const regularFields = document.getElementById('regularFields');
+            const speakerExtraFields = document.getElementById('speakerExtraFields');
+            const scheduleExtraFields = document.getElementById('scheduleExtraFields');
+
+            if (regularFields) regularFields.style.display = type === 'schedule' ? 'none' : 'block';
+            if (speakerExtraFields) speakerExtraFields.style.display = type === 'speaker' ? 'block' : 'none';
+            if (scheduleExtraFields) scheduleExtraFields.style.display = type === 'schedule' ? 'block' : 'none';
+
+            // Remove required props from regular fields if schedule
+            if (type === 'schedule') {
+                document.getElementById('itemName').removeAttribute('required');
+                document.getElementById('itemRole').removeAttribute('required');
+            } else {
+                document.getElementById('itemName').setAttribute('required', 'true');
+                document.getElementById('itemRole').setAttribute('required', 'true');
+            }
+
+            document.getElementById('itemForm').reset();
+            document.getElementById('itemId').value = '';
+        }
+
+        function closeModal() {
+            document.getElementById('itemModal').style.display = 'none';
+        }
+
+        function openDaysModal() {
+            document.getElementById('daysModal').style.display = 'flex';
+            if (typeof window.loadDays === 'function') window.loadDays();
+        }
+
+        function closeDaysModal() {
+            document.getElementById('daysModal').style.display = 'none';
+            // Also refresh dropdowns if item modal is open
+            if (typeof window.loadDaysIntoDropdown === 'function') window.loadDaysIntoDropdown();
+            // Refresh schedule if needed
+            if (typeof window.renderSchedule === 'function') window.renderSchedule();
+        }
+
+        function toggleSidebar() {
+            document.getElementById('adminSidebar').classList.toggle('open');
+            document.getElementById('sidebarOverlay').classList.toggle('active');
+        }
+
+        function closeSidebar() {
+            document.getElementById('adminSidebar').classList.remove('open');
+            document.getElementById('sidebarOverlay').classList.remove('active');
+        }
+
+        // Add auto-close sidebar on mobile when navigating
+        document.addEventListener('DOMContentLoaded', () => {
+            const navItems = document.querySelectorAll('.admin-nav-item');
+            navItems.forEach(item => {
+                item.addEventListener('click', () => {
+                    if (window.innerWidth <= 768) {
+                        closeSidebar();
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+
+</html>
